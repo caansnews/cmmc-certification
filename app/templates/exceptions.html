@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>{{ model_name }}</h1>
+
+<div class="cards-container">
+
+{% for item in items %}
+<div class="card enterprise-card">
+
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="policy_id">Policy Id:</span>
+    <span class="card-value">{{ item.policy_id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="control_id">Control Id:</span>
+    <span class="card-value">{{ item.control_id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="description">Description:</span>
+    <span class="card-value">{{ item.description }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="justification">Justification:</span>
+    <span class="card-value">{{ item.justification }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="start_date">Start Date:</span>
+    <span class="card-value">{{ item.start_date }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="end_date">End Date:</span>
+    <span class="card-value">{{ item.end_date }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="approval_status">Approval Status:</span>
+    <span class="card-value">{{ item.approval_status }}</span>
+  </div>
+
+
+</div>
+{% endfor %}
+
+</div>
+
+<style>
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.enterprise-card {
+    border: 2px solid #ccc;
+    padding: 16px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.card-row {
+    display: flex;
+    margin-bottom: 6px;
+}
+
+.card-label {
+    font-weight: bold;
+    width: 200px;
+}
+</style>
+
+{% endblock %}

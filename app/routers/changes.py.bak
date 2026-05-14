@@ -1,0 +1,34 @@
+﻿from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from typing import List, Optional
+from pydantic import BaseModel
+from datetime import date
+from app.db import get_db
+from app.models.changes import ChangeRecord
+
+router = APIRouter(prefix='/changes', tags=['changes'])
+
+class ChangeCreate(BaseModel):
+    change_id: str
+    description: str
+    change_type: str
+    effective_date: date
+    cmmc_scope_impact: Optional[str] = None
+    status: str = 'planned'
+
+class ChangeRead(ChangeCreate):
+    id: int
+    class Config:
+        orm_mode = True
+
+@router.get('/', response_model=List[ChangeRead])
+def list_changes(db: Session = Depends(get_db)):
+    return db.query(ChangeRecord).all()
+
+@router.post('/', response_model=ChangeRead)
+def create_change(data: ChangeCreate, db: Session = Depends(get_db)):
+    obj = ChangeRecord(**data.dict())
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj

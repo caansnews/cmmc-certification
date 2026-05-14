@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1 class="mb-4">CMMC Readiness Dashboard</h1>
+
+<p class="lead">This dashboard shows your readiness for CMMC Levels 1, 2, and 3 based on implemented controls.</p>
+
+<div class="row">
+
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Level 1 Readiness</h4>
+        <p>{{ level1_implemented }} / {{ level1_total }} controls implemented</p>
+        <div class="progress">
+          <div class="progress-bar bg-success" role="progressbar"
+               style="width: {{ level1_percent }}%;">
+            {{ level1_percent }}%
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Level 2 Readiness</h4>
+        <p>{{ level2_implemented }} / {{ level2_total }} controls implemented</p>
+        <div class="progress">
+          <div class="progress-bar bg-info" role="progressbar"
+               style="width: {{ level2_percent }}%;">
+            {{ level2_percent }}%
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Level 3 Readiness</h4>
+        <p>{{ level3_implemented }} / {{ level3_total }} controls implemented</p>
+        <div class="progress">
+          <div class="progress-bar bg-warning" role="progressbar"
+               style="width: {{ level3_percent }}%;">
+            {{ level3_percent }}%
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

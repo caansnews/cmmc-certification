@@ -1,0 +1,33 @@
+﻿from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from typing import List, Optional
+from pydantic import BaseModel
+from datetime import date
+from app.db import get_db
+from app.models.training import TrainingRecord
+
+router = APIRouter(prefix='/training', tags=['training'])
+
+class TrainingCreate(BaseModel):
+    employee_id: str
+    employee_name: str
+    course_name: str
+    completion_date: date
+    evidence_path: Optional[str] = None
+
+class TrainingRead(TrainingCreate):
+    id: int
+    class Config:
+        orm_mode = True
+
+@router.get('/', response_model=List[TrainingRead])
+def list_training(db: Session = Depends(get_db)):
+    return db.query(TrainingRecord).all()
+
+@router.post('/', response_model=TrainingRead)
+def create_training(data: TrainingCreate, db: Session = Depends(get_db)):
+    obj = TrainingRecord(**data.dict())
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj

@@ -1,0 +1,57 @@
+﻿from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from typing import List, Optional
+from pydantic import BaseModel
+from datetime import date
+from app.db import get_db
+from app.models.ssp_poam import SSP, POAM
+
+router = APIRouter(prefix='/ssp_poam', tags=['ssp_poam'])
+
+class SSPCreate(BaseModel):
+    system_name: str
+    description: str
+    document_path: Optional[str] = None
+
+class SSPRead(SSPCreate):
+    id: int
+    class Config:
+        orm_mode = True
+
+class POAMCreate(BaseModel):
+    item_id: str
+    control_id: Optional[int] = None
+    weakness_description: str
+    planned_actions: str
+    milestones: Optional[str] = None
+    scheduled_completion_date: Optional[date] = None
+    status: str = 'open'
+
+class POAMRead(POAMCreate):
+    id: int
+    class Config:
+        orm_mode = True
+
+@router.get('/ssp', response_model=List[SSPRead])
+def list_ssp(db: Session = Depends(get_db)):
+    return db.query(SSP).all()
+
+@router.post('/ssp', response_model=SSPRead)
+def create_ssp(data: SSPCreate, db: Session = Depends(get_db)):
+    obj = SSP(**data.dict())
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj
+
+@router.get('/poam', response_model=List[POAMRead])
+def list_poam(db: Session = Depends(get_db)):
+    return db.query(POAM).all()
+
+@router.post('/poam', response_model=POAMRead)
+def create_poam(data: POAMCreate, db: Session = Depends(get_db)):
+    obj = POAM(**data.dict())
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj

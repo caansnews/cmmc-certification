@@ -1,0 +1,35 @@
+﻿from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from typing import List, Optional
+from pydantic import BaseModel
+from datetime import date
+from app.db import get_db
+from app.models.issues import Issue
+
+router = APIRouter(prefix='/issues', tags=['issues'])
+
+class IssueCreate(BaseModel):
+    title: str
+    description: str
+    control_id: Optional[int] = None
+    policy_id: Optional[int] = None
+    severity: str
+    status: str = 'open'
+    target_date: Optional[date] = None
+
+class IssueRead(IssueCreate):
+    id: int
+    class Config:
+        orm_mode = True
+
+@router.get('/', response_model=List[IssueRead])
+def list_issues(db: Session = Depends(get_db)):
+    return db.query(Issue).all()
+
+@router.post('/', response_model=IssueRead)
+def create_issue(data: IssueCreate, db: Session = Depends(get_db)):
+    obj = Issue(**data.dict())
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj

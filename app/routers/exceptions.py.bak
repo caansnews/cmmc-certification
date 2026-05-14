@@ -1,0 +1,35 @@
+﻿from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from typing import List, Optional
+from pydantic import BaseModel
+from datetime import date
+from app.db import get_db
+from app.models.exceptions import PolicyException
+
+router = APIRouter(prefix='/exceptions', tags=['policy_exceptions'])
+
+class ExceptionCreate(BaseModel):
+    policy_id: int
+    control_id: Optional[int] = None
+    description: str
+    justification: str
+    start_date: date
+    end_date: Optional[date] = None
+    approval_status: str = 'pending'
+
+class ExceptionRead(ExceptionCreate):
+    id: int
+    class Config:
+        orm_mode = True
+
+@router.get('/', response_model=List[ExceptionRead])
+def list_exceptions(db: Session = Depends(get_db)):
+    return db.query(PolicyException).all()
+
+@router.post('/', response_model=ExceptionRead)
+def create_exception(data: ExceptionCreate, db: Session = Depends(get_db)):
+    obj = PolicyException(**data.dict())
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj

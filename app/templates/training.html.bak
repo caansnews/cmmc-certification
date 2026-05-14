@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>TrainingRecord</h1>
+
+<table>
+<tr><th>ID</th><th>Name</th></tr>
+{% for item in items %}
+<tr>
+<td>{{ item.id }}</td>
+<td>{{ item.name if hasattr(item, 'name') else 'N/A' }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

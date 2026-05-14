@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1 class="mb-4">CMMC Maturity Score</h1>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h4>Your Current Maturity Level:</h4>
+    <p class="display-4 text-primary">{{ maturity_level }}</p>
+  </div>
+</div>
+
+<h3 class="mt-4">Control Family Breakdown</h3>
+
+<div class="row">
+{% for family, score in family_scores.items() %}
+  <div class="col-md-6 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ family }}</h5>
+        <p class="card-text fs-3">{{ score }}%</p>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+{% endblock %}

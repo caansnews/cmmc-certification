@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>{{ model_name }}</h1>
+
+<div class="cards-container">
+
+{% for item in items %}
+<div class="card enterprise-card">
+
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="name">Name:</span>
+    <span class="card-value">{{ item.name }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="category">Category:</span>
+    <span class="card-value">{{ item.category }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="department">Department:</span>
+    <span class="card-value">{{ item.department }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="type">Type:</span>
+    <span class="card-value">{{ item.type }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="version">Version:</span>
+    <span class="card-value">{{ item.version }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="document_path">Document Path:</span>
+    <span class="card-value">{{ item.document_path }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="summary">Summary:</span>
+    <span class="card-value">{{ item.summary }}</span>
+  </div>
+
+
+</div>
+{% endfor %}
+
+</div>
+
+<style>
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.enterprise-card {
+    border: 2px solid #ccc;
+    padding: 16px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.card-row {
+    display: flex;
+    margin-bottom: 6px;
+}
+
+.card-label {
+    font-weight: bold;
+    width: 200px;
+}
+</style>
+
+{% endblock %}

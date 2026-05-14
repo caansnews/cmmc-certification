@@ -1,0 +1,34 @@
+﻿from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from typing import List, Optional
+from pydantic import BaseModel
+from datetime import date
+from app.db import get_db
+from app.models.vendors import Vendor
+
+router = APIRouter(prefix='/vendors', tags=['vendors'])
+
+class VendorCreate(BaseModel):
+    name: str
+    criticality: str
+    services: Optional[str] = None
+    has_cui_access: str
+    attestation_type: Optional[str] = None
+    attestation_expiry: Optional[date] = None
+
+class VendorRead(VendorCreate):
+    id: int
+    class Config:
+        orm_mode = True
+
+@router.get('/', response_model=List[VendorRead])
+def list_vendors(db: Session = Depends(get_db)):
+    return db.query(Vendor).all()
+
+@router.post('/', response_model=VendorRead)
+def create_vendor(data: VendorCreate, db: Session = Depends(get_db)):
+    obj = Vendor(**data.dict())
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj

@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>{{ model_name }}</h1>
+
+<div class="cards-container">
+
+{% for item in items %}
+<div class="card enterprise-card">
+
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="name">Name:</span>
+    <span class="card-value">{{ item.name }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="criticality">Criticality:</span>
+    <span class="card-value">{{ item.criticality }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="services">Services:</span>
+    <span class="card-value">{{ item.services }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="has_cui_access">Has Cui Access:</span>
+    <span class="card-value">{{ item.has_cui_access }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="attestation_type">Attestation Type:</span>
+    <span class="card-value">{{ item.attestation_type }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="attestation_expiry">Attestation Expiry:</span>
+    <span class="card-value">{{ item.attestation_expiry }}</span>
+  </div>
+
+
+</div>
+{% endfor %}
+
+</div>
+
+<style>
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.enterprise-card {
+    border: 2px solid #ccc;
+    padding: 16px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.card-row {
+    display: flex;
+    margin-bottom: 6px;
+}
+
+.card-label {
+    font-weight: bold;
+    width: 200px;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>{{ model_name }}</h1>
+
+<div class="cards-container">
+
+{% for item in items %}
+<div class="card enterprise-card">
+
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="framework">Framework:</span>
+    <span class="card-value">{{ item.framework }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="control_id">Control Id:</span>
+    <span class="card-value">{{ item.control_id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="title">Title:</span>
+    <span class="card-value">{{ item.title }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="description">Description:</span>
+    <span class="card-value">{{ item.description }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="cmmc_level">Cmmc Level:</span>
+    <span class="card-value">{{ item.cmmc_level }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="domain">Domain:</span>
+    <span class="card-value">{{ item.domain }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="nist_171_ref">Nist 171 Ref:</span>
+    <span class="card-value">{{ item.nist_171_ref }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="nist_53_ref">Nist 53 Ref:</span>
+    <span class="card-value">{{ item.nist_53_ref }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="control_id_fk">Control Id Fk:</span>
+    <span class="card-value">{{ item.control_id_fk }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="example_text">Example Text:</span>
+    <span class="card-value">{{ item.example_text }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="control_id_fk">Control Id Fk:</span>
+    <span class="card-value">{{ item.control_id_fk }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="test_procedure">Test Procedure:</span>
+    <span class="card-value">{{ item.test_procedure }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="expected_evidence">Expected Evidence:</span>
+    <span class="card-value">{{ item.expected_evidence }}</span>
+  </div>
+
+
+</div>
+{% endfor %}
+
+</div>
+
+<style>
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.enterprise-card {
+    border: 2px solid #ccc;
+    padding: 16px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.card-row {
+    display: flex;
+    margin-bottom: 6px;
+}
+
+.card-label {
+    font-weight: bold;
+    width: 200px;
+}
+</style>
+
+{% endblock %}

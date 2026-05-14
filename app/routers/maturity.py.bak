@@ -1,0 +1,32 @@
+from fastapi import APIRouter, Request, Depends
+from sqlalchemy import text
+from app.db import get_db
+from app.templates_singleton import templates
+
+router = APIRouter(prefix="/ui/maturity", tags=["maturity"])
+
+@router.get("/")
+def ui_maturity(request: Request, db=Depends(get_db)):
+    # Example scoring logic — replace with real scoring later
+    total_controls = db.execute(text("SELECT COUNT(*) FROM controls")).scalar() or 1
+    implemented_controls = db.execute(text("SELECT COUNT(*) FROM controls WHERE status='implemented'")).scalar() or 0
+
+    maturity_level = round((implemented_controls / total_controls) * 3, 2)
+
+    family_scores = {
+        "Access Control": 80,
+        "Audit & Accountability": 60,
+        "Configuration Management": 75,
+        "Identification & Authentication": 90,
+        "Incident Response": 50,
+        "Risk Management": 70,
+    }
+
+    return templates.TemplateResponse(
+        request,
+        "maturity.html",
+        {
+            "maturity_level": maturity_level,
+            "family_scores": family_scores
+        }
+    )

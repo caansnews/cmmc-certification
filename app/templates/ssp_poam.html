@@ -1,0 +1,103 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>{{ model_name }}</h1>
+
+<div class="cards-container">
+
+{% for item in items %}
+<div class="card enterprise-card">
+
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="system_name">System Name:</span>
+    <span class="card-value">{{ item.system_name }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="description">Description:</span>
+    <span class="card-value">{{ item.description }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="document_path">Document Path:</span>
+    <span class="card-value">{{ item.document_path }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="item_id">Item Id:</span>
+    <span class="card-value">{{ item.item_id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="control_id">Control Id:</span>
+    <span class="card-value">{{ item.control_id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="weakness_description">Weakness Description:</span>
+    <span class="card-value">{{ item.weakness_description }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="planned_actions">Planned Actions:</span>
+    <span class="card-value">{{ item.planned_actions }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="milestones">Milestones:</span>
+    <span class="card-value">{{ item.milestones }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="scheduled_completion_date">Scheduled Completion Date:</span>
+    <span class="card-value">{{ item.scheduled_completion_date }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="status">Status:</span>
+    <span class="card-value">{{ item.status }}</span>
+  </div>
+
+
+</div>
+{% endfor %}
+
+</div>
+
+<style>
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.enterprise-card {
+    border: 2px solid #ccc;
+    padding: 16px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.card-row {
+    display: flex;
+    margin-bottom: 6px;
+}
+
+.card-label {
+    font-weight: bold;
+    width: 200px;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+﻿from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from typing import List
+from pydantic import BaseModel
+from app.db import get_db
+from app.models.risks import Risk
+
+router = APIRouter(prefix='/risks', tags=['risks'])
+
+class RiskCreate(BaseModel):
+    risk_id: str
+    description: str
+    likelihood: str
+    impact: str
+    treatment: str
+
+class RiskRead(RiskCreate):
+    id: int
+    class Config:
+        orm_mode = True
+
+@router.get('/', response_model=List[RiskRead])
+def list_risks(db: Session = Depends(get_db)):
+    return db.query(Risk).all()
+
+@router.post('/', response_model=RiskRead)
+def create_risk(data: RiskCreate, db: Session = Depends(get_db)):
+    obj = Risk(**data.dict())
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj

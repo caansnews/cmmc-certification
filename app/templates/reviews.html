@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>{{ model_name }}</h1>
+
+<div class="cards-container">
+
+{% for item in items %}
+<div class="card enterprise-card">
+
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="review_period">Review Period:</span>
+    <span class="card-value">{{ item.review_period }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="scope">Scope:</span>
+    <span class="card-value">{{ item.scope }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="findings">Findings:</span>
+    <span class="card-value">{{ item.findings }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="improvements">Improvements:</span>
+    <span class="card-value">{{ item.improvements }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="completed_date">Completed Date:</span>
+    <span class="card-value">{{ item.completed_date }}</span>
+  </div>
+
+
+</div>
+{% endfor %}
+
+</div>
+
+<style>
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.enterprise-card {
+    border: 2px solid #ccc;
+    padding: 16px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.card-row {
+    display: flex;
+    margin-bottom: 6px;
+}
+
+.card-label {
+    font-weight: bold;
+    width: 200px;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+﻿from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from typing import List, Optional
+from pydantic import BaseModel
+from datetime import date
+from app.db import get_db
+from app.models.evidence import EvidenceTask
+
+router = APIRouter(prefix='/evidence', tags=['evidence'])
+
+class EvidenceCreate(BaseModel):
+    control_id: int
+    department: str
+    assignee: Optional[str] = None
+    checklist: Optional[str] = None
+    interview_questions: Optional[str] = None
+    due_date: Optional[date] = None
+    status: str = 'open'
+    evidence_path: Optional[str] = None
+
+class EvidenceRead(EvidenceCreate):
+    id: int
+    class Config:
+        orm_mode = True
+
+@router.get('/', response_model=List[EvidenceRead])
+def list_evidence(db: Session = Depends(get_db)):
+    return db.query(EvidenceTask).all()
+
+@router.post('/', response_model=EvidenceRead)
+def create_evidence(data: EvidenceCreate, db: Session = Depends(get_db)):
+    obj = EvidenceTask(**data.dict())
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj

@@ -1,0 +1,103 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>{{ model_name }}</h1>
+
+<div class="cards-container">
+
+{% for item in items %}
+<div class="card enterprise-card">
+
+
+  <div class="card-row">
+    <span class="card-label" title="id">Id:</span>
+    <span class="card-value">{{ item.id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="control_id">Control Id:</span>
+    <span class="card-value">{{ item.control_id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="policy_id">Policy Id:</span>
+    <span class="card-value">{{ item.policy_id }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="frequency">Frequency:</span>
+    <span class="card-value">{{ item.frequency }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="owner">Owner:</span>
+    <span class="card-value">{{ item.owner }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="department">Department:</span>
+    <span class="card-value">{{ item.department }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="assignee">Assignee:</span>
+    <span class="card-value">{{ item.assignee }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="checklist">Checklist:</span>
+    <span class="card-value">{{ item.checklist }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="interview_questions">Interview Questions:</span>
+    <span class="card-value">{{ item.interview_questions }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="due_date">Due Date:</span>
+    <span class="card-value">{{ item.due_date }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="status">Status:</span>
+    <span class="card-value">{{ item.status }}</span>
+  </div>
+
+  <div class="card-row">
+    <span class="card-label" title="evidence_path">Evidence Path:</span>
+    <span class="card-value">{{ item.evidence_path }}</span>
+  </div>
+
+
+</div>
+{% endfor %}
+
+</div>
+
+<style>
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.enterprise-card {
+    border: 2px solid #ccc;
+    padding: 16px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.card-row {
+    display: flex;
+    margin-bottom: 6px;
+}
+
+.card-label {
+    font-weight: bold;
+    width: 200px;
+}
+</style>
+
+{% endblock %}

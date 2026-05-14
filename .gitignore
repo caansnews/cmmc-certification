@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv*/
+*.db
+*.sqlite*
+.env*
+.env-cmmc-certification
+scripts/
+temp/
+tmp/
